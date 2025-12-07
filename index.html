@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NICE JUNIOR SCHOOL | The Future Begins Here</title>
+    
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Merriweather:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-red: #d6302e;
+            --maroon: #4b1e2b;
+            --cream-bg: #f3e9dd;
+            --uganda-black: #000000;
+            --uganda-yellow: #ffd100;
+            --uganda-red: #d6302e;
+            --uganda-green: #009639;
+        }
+        
+        body {
+            font-family: 'Merriweather', serif;
+            background-color: var(--cream-bg);
+            color: #333;
+            scroll-behavior: smooth;
+        }
+        
+        h1, h2, h3, h4, h5, h6, .navbar-brand {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-red);
+            border-color: var(--primary-red);
+            padding: 10px 25px;
+            font-weight: 500;
+        }
+        
+        .btn-primary:hover {
+            background-color: #b52624;
+            border-color: #b52624;
+        }
+        
+        .bg-primary {
+            background-color: var(--primary-red) !important;
+        }
+        
+        .text-primary {
+            color: var(--primary-red) !important;
+        }
+        
+        .bg-maroon {
+            background-color: var(--maroon);
+        }
+        
+        .uganda-stripe {
+            height: 8px;
+            background: linear-gradient(to right, var(--uganda-black) 25%, var(--uganda-yellow) 25%, var(--uganda-yellow) 50%, var(--uganda-red) 50%, var(--uganda-red) 75%, var(--uganda-green) 75%);
+        }
+        
+        .hero-section {
+            min-height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+        
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            z-index: -1;
+        }
+        
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: -1;
+        }
+        
+        .hero-content {
+            z-index: 1;
+            color: white;
+        }
+        
+        .school-name {
+            font-size: 4.5rem;
+            font-weight: 700;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+        }
+        
+        .motto {
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7);
+        }
+        
+        .apply-badge {
+            background-color: var(--primary-red);
+            color: white;
+            font-size: 1.5rem;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .apply-badge:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            color: white;
+        }
+        
+        .section-padding {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            position: relative;
+            margin-bottom: 3rem;
+            padding-bottom: 1rem;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary-red);
+        }
+        
+        .card {
+            border: none;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border-radius: 12px;
+            overflow: hidden;
+            height: 100%;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .flip-card {
+            perspective: 1000px;
+            height: 300px;
+        }
+        
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .flip-card-back {
+            background-color: var(--maroon);
+            color: white;
+            transform: rotateY(180deg);
+        }
+        
+        .parallax-section {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            position: relative;
+        }
+        
+        .parallax-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(75, 30, 43, 0.8);
+        }
+        
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 40px;
+            right: 40px;
+            background-color: #25d366;
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 3px #999;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 15px rgba(37, 211, 102, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+            }
+        }
+        
+        .navbar {
+            background-color: var(--maroon) !important;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar.scrolled {
+            background-color: var(--maroon) !important;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        .nav-link {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            margin: 0 10px;
+            color: white !important;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary-red) !important;
+        }
+        
+        .contact-info {
+            background-color: var(--maroon);
+            color: white;
+            padding: 15px 0;
+        }
+        
+        .contact-info a {
+            color: white;
+            text-decoration: none;
+        }
+        
+        .footer {
+            background-color: #2a1821;
+            color: white;
+            padding: 40px 0 20px;
+        }
+        
+        .footer a {
+            color: #ddd;
+            text-decoration: none;
+        }
+        
+        .footer a:hover {
+            color: white;
+        }
+        
+        .gallery-item {
+            margin-bottom: 30px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .gallery-item:hover {
+            transform: scale(1.03);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .staff-card {
+            height: 100%;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        .program-card {
+            height: 100%;
+        }
+        
+        .step-indicator {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .step-indicator:before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #ddd;
+            z-index: 1;
+        }
+        
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .step-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        
+        .step.active .step-number {
+            background-color: var(--primary-red);
+            color: white;
+        }
+        
+        .step.completed .step-number {
+            background-color: var(--uganda-green);
+            color: white;
+        }
+        
+        .form-step {
+            display: none;
+        }
+        
+        .form-step.active {
+            display: block;
+        }
+        
+        .news-card {
+            transition: all 0.3s ease;
+        }
+        
+        .news-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .timeline {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background-color: var(--primary-red);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+        }
+        
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: white;
+            border: 4px solid var(--primary-red);
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+        
+        .left {
+            left: 0;
+        }
+        
+        .right {
+            left: 50%;
+        }
+        
+        .left::after {
+            right: -10px;
+        }
+        
+        .right::after {
+            left: -10px;
+        }
+        
+        .timeline-content {
+            padding: 20px 30px;
+            background-color: white;
+            position: relative;
+            border-radius: 6px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        @media (max-width: 768px) {
+            .school-name {
+                font-size: 3rem;
+            }
+            
+            .motto {
+                font-size: 1.4rem;
+            }
+            
+            .hero-bg {
+                background-attachment: scroll;
+            }
+            
+            .whatsapp-float {
+                width: 50px;
+                height: 50px;
+                bottom: 20px;
+                right: 20px;
+                font-size: 25px;
+            }
+            
+            .timeline::after {
+                left: 31px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            
+            .timeline-item::after {
+                left: 21px;
+            }
+            
+            .right {
+                left: 0%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Uganda Stripe -->
+    <div class="uganda-stripe"></div>
+    
+    <!-- Contact Info Bar -->
+    <div class="contact-info">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <span><i class="fas fa-map-marker-alt me-2"></i> Busiika - Kibanda</span>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <span><i class="fas fa-phone me-2"></i> 
+                        <a href="tel:0774358857">0774358857</a> | 
+                        <a href="tel:0752578565">0752578565</a> | 
+                        <a href="tel:0782199475">0782199475</a>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#home">NICE JUNIOR SCHOOL</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#programs">Programs</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#admissions">Admissions</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#gallery">Gallery</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#staff">Staff</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#news">News</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link apply-badge" href="#admissions">Apply Now!!</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h1 class="school-name mb-3">NICE JUNIOR SCHOOL</h1>
+                    <p class="motto">"The Future Begins Here"</p>
+                    <a href="#admissions" class="apply-badge">Apply Now!!</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- About Section -->
+    <section id="about" class="section-padding">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-lg-6 mx-auto text-center">
+                    <h2 class="section-title">About Our School</h2>
+                    <p class="lead">A premier educational institution dedicated to nurturing young minds and preparing them for a bright future.</p>
+                </div>
+            </div>
+            <div class="row mb-5">
+                <div class="col-lg-6 mb-4" data-aos="fade-right">
+                    <h3>Our Story</h3>
+                    <p>Founded in 2005, NICE Junior School has been at the forefront of quality education in Busiika - Kibanda. We believe in providing a holistic learning environment that fosters academic excellence, character development, and lifelong learning skills.</p>
+                    <p>Our school has grown from a small community initiative to a respected educational institution with over 500 students and a dedicated team of educators.</p>
+                </div>
+                <div class="col-lg-6 mb-4" data-aos="fade-left">
+                    <div class="card">
+                        <div class="card-body p-4">
+                            <h3 class="card-title">Quick Facts</h3>
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><i class="fas fa-check text-primary me-2"></i> Established: 2005</li>
+                                <li class="mb-2"><i class="fas fa-check text-primary me-2"></i> Students: 500+</li>
+                                <li class="mb-2"><i class="fas fa-check text-primary me-2"></i> Qualified Teachers: 25+</li>
+                                <li class="mb-2"><i class="fas fa-check text-primary me-2"></i> Classes: Pre-primary to Primary 7</li>
+                                <li class="mb-2"><i class="fas fa-check text-primary me-2"></i> Student-Teacher Ratio: 20:1</li>
+                                <li class="mb-2"><i class="fas fa-check text-primary me-2"></i> Facilities: Library, Science Lab, Computer Lab, Sports Fields</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="0">
+                    <div class="card h-100 text-center p-4">
+                        <div class="card-body">
+                            <i class="fas fa-graduation-cap fa-3x text-primary mb-3"></i>
+                            <h3 class="card-title">Our Mission</h3>
+                            <p class="card-text">To provide quality education that empowers students to achieve their full potential and become responsible global citizens through innovative teaching methods and a supportive learning environment.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card h-100 text-center p-4">
+                        <div class="card-body">
+                            <i class="fas fa-eye fa-3x text-primary mb-3"></i>
+                            <h3 class="card-title">Our Vision</h3>
+                            <p class="card-text">To be a leading educational institution that inspires innovation, creativity, and excellence in every student, preparing them to thrive in a rapidly changing world.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card h-100 text-center p-4">
+                        <div class="card-body">
+                            <i class="fas fa-heart fa-3x text-primary mb-3"></i>
+                            <h3 class="card-title">Our Values</h3>
+                            <p class="card-text">Integrity, Excellence, Respect, Diversity, and Community are the core values that guide our educational approach and interactions with students, parents, and staff.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Programs Section -->
+    <section id="programs" class="section-padding bg-light">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-lg-6 mx-auto text-center">
+                    <h2 class="section-title">Our Programs</h2>
+                    <p>Comprehensive curriculum designed for holistic development</p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 mb-4" data-aos="fade-right">
+                    <div class="card program-card">
+                        <div class="card-body p-4">
+                            <h3 class="card-title">Pre-Primary Program</h3>
+                            <p class="card-text">Our pre-primary program focuses on developing foundational skills through play-based learning and creative activities.</p>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-check text-primary me-2"></i> Age-appropriate learning activities</li>
+                                <li><i class="fas fa-check text-primary me-2"></i> Social and emotional development</li>
+                                <li><i class="fas fa-check text-primary me-2"></i> Creative arts and music</li>
+                                <li><i class="fas fa-check text-primary me-2"></i> Early literacy and numeracy</li>
+                                <li><i class="fas fa-check text-primary me-2"></i> Physical development through play</li>
+                            </ul>
+                            <div class="mt-3">
+                                <span class="fw-bold text-primary">Ages: 3-5 years</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4" data-aos="fade-left">
+                    <div class="card program-card">
+                        <div class="card-body p-4">
+                            <h3 class="card-title">Primary Program</h3>
+                            <p class="card-text">Our primary program offers a balanced curriculum that challenges students academically while nurturing their talents.</p>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-check text-primary me-2"></i> Core academic subjects (English, Math, Science)</li>
+                                <li><i class="fas fa-check text-primary me-2"></i> Social studies and local culture</li>
+                                <li><i class="fas fa-check text-primary me-2"></i> Creative arts and physical education</li>
+                                <li><i class="fas fa-check text-primary me-2"></i> Digital literacy and technology</li>
+                                <li><i class="fas fa-check text-primary me-2"></i> Character development and leadership</li>
+                            </ul>
+                            <div class="mt-3">
+                                <span class="fw-bold text-primary">Ages: 6-12 years</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-4">
+                <div class="col-12" data-aos="fade-up">
+                    <div class="card">
+                        <div class="card-body p-4">
+                            <h3 class="card-title text-center mb-4">Extracurricular Activities</h3>
+                            <div class="row">
+                                <div class="col-md-4 text-center mb-3">
+                                    <i class="fas fa-futbol fa-2x text-primary mb-2"></i>
+                                    <h5>Sports</h5>
+                                    <p>Football, athletics, netball, and more</p>
+                                </div>
+                                <div class="col-md-4 text-center mb-3">
+                                    <i class="fas fa-music fa-2x text-primary mb-2"></i>
+                                    <h5>Music & Arts</h5>
+                                    <p>Choir, dance, drama, and visual arts</p>
+                                </div>
+                                <div class="col-md-4 text-center mb-3">
+                                    <i class="fas fa-robot fa-2x text-primary mb-2"></i>
+                                    <h5>Clubs</h5>
+                                    <p>Science club, debate, reading, and more</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Admissions Section -->
+    <section id="admissions" class="section-padding">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-lg-6 mx-auto text-center">
+                    <h2 class="section-title">Admissions</h2>
+                    <p>Begin your child's educational journey with us</p>
+                </div>
+            </div>
+            
+            <div class="row mb-5">
+                <div class="col-lg-8 mx-auto">
+                    <div class="card">
+                        <div class="card-body p-4">
+                            <h3 class="card-title text-center mb-4">Admission Process</h3>
+                            <div class="step-indicator">
+                                <div class="step active">
+                                    <div class="step-number">1</div>
+                                    <div class="step-label">Inquiry</div>
+                                </div>
+                                <div class="step">
+                                    <div class="step-number">2</div>
+                                    <div class="step-label">Visit & Tour</div>
+                                </div>
+                                <div class="step">
+                                    <div class="step-number">3</div>
+                                    <div class="step-label">Application</div>
+                                </div>
+                                <div class="step">
+                                    <div class="step-number">4</div>
+                                    <div class="step-label">Enrollment</div>
+                                </div>
+                            </div>
+                            
+                            <div class="timeline">
+                                <div class="timeline-item left" data-aos="fade-right">
+                                    <div class="timeline-content">
+                                        <h4>Step 1: Inquiry</h4>
+                                        <p>Contact our admissions office to learn more about our programs, fees, and availability. We'll answer all your questions and provide necessary information.</p>
+                                    </div>
+                                </div>
+                                <div class="timeline-item right" data-aos="fade-left">
+                                    <div class="timeline-content">
+                                        <h4>Step 2: School Tour</h4>
+                                        <p>Schedule a visit to our campus. Meet our staff, see our facilities, and experience our learning environment firsthand.</p>
+                                    </div>
+                                </div>
+                                <div class="timeline-item left" data-aos="fade-right">
+                                    <div class="timeline-content">
+                                        <h4>Step 3: Application</h4>
+                                        <p>Submit the completed application form along with required documents. We'll schedule an assessment for your child if needed.</p>
+                                    </div>
+                                </div>
+                                <div class="timeline-item right" data-aos="fade-left">
+                                    <div class="timeline-content">
+                                        <h4>Step 4: Enrollment</h4>
+                                        <p>Once accepted, complete the enrollment process by submitting all required documents and paying necessary fees.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-6 mb-4" data-aos="fade-right">
+                    <div class="card h-100">
+                        <div class="card-body p-4">
+                            <h3 class="card-title">Required Documents</h3>
+                            <ul>
+                                <li>Completed application form</li>
+                                <li>Birth certificate (copy)</li>
+                                <li>Previous school reports (if applicable)</li>
+                                <li>Passport-sized photographs (2)</li>
+                                <li>Immunization records</li>
+                                <li>Transfer letter (for transferring students)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-4" data-aos="fade-left">
+                    <div class="card h-100">
+                        <div class="card-body p-4">
+                            <h3 class="card-title">Fee Structure (Annual)</h3>
+                            <div class="table-responsive">
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Program</th>
+                                            <th>Tuition Fees</th>
+                                            <th>Other Charges</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Pre-Primary</td>
+                                            <td>800,000 UGX</td>
+                                            <td>200,000 UGX</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Primary 1-3</td>
+                                            <td>900,000 UGX</td>
+                                            <td>250,000 UGX</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Primary 4-7</td>
+                                            <td>1,000,000 UGX</td>
+                                            <td>300,000 UGX</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <p class="text-muted">* Fees are subject to change. Contact us for the most current information.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-4">
+                <div class="col-lg-8 mx-auto text-center">
+                    <div class="card bg-primary text-white">
+                        <div class="card-body p-5">
+                            <h3 class="card-title">Ready to Apply?</h3>
+                            <p class="card-text">Begin your child's journey at NICE Junior School today. Contact our admissions team for more information or to schedule a visit.</p>
+                            <a href="#contact" class="btn btn-light btn-lg mt-3">Contact Us Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Gallery Section -->
+    <section id="gallery" class="section-padding bg-light">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-lg-6 mx-auto text-center">
+                    <h2 class="section-title">School Gallery</h2>
+                    <p>Capturing moments of learning, growth, and achievement</p>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-4 mb-4" data-aos="zoom-in">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="img-fluid" alt="Students in classroom">
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="img-fluid" alt="Students in school uniforms">
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1546410531-bb4caa6b424d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="img-fluid" alt="Teacher with students">
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4" data-aos="zoom-in">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="img-fluid" alt="School sports day">
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1497636577773-f1231844b336?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="img-fluid" alt="Science experiment">
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1462536738427-074974c6c6d7?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="img-fluid" alt="School library">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Staff Section -->
+    <section id="staff" class="section-padding">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-lg-6 mx-auto text-center">
+                    <h2 class="section-title">Our Staff</h2>
+                    <p>Dedicated educators committed to your child's success</p>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-4 mb-4" data-aos="flip-left">
+                    <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front bg-primary text-white d-flex flex-column justify-content-center align-items-center">
+                                <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" class="rounded-circle mb-3" alt="Principal" style="width: 120px; height: 120px; object-fit: cover;">
+                                <h4>Mr. John Kato</h4>
+                                <p>School Principal</p>
+                            </div>
+                            <div class="flip-card-back d-flex flex-column justify-content-center align-items-center">
+                                <h4>Mr. John Kato</h4>
+                                <p>Principal</p>
+                                <p>With over 15 years of experience in education leadership, Mr. Kato is committed to providing quality education and fostering a nurturing environment for all students.</p>
+                                <p><i class="fas fa-envelope me-2"></i> principal@nicejuniorschool.ug</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4" data-aos="flip-left" data-aos-delay="100">
+                    <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front bg-primary text-white d-flex flex-column justify-content-center align-items-center">
+                                <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" class="rounded-circle mb-3" alt="Head Teacher" style="width: 120px; height: 120px; object-fit: cover;">
+                                <h4>Ms. Sarah Namukasa</h4>
+                                <p>Head Teacher</p>
+                            </div>
+                            <div class="flip-card-back d-flex flex-column justify-content-center align-items-center">
+                                <h4>Ms. Sarah Namukasa</h4>
+                                <p>Head Teacher</p>
+                                <p>Ms. Namukasa has been with NICE Junior School for 8 years. She specializes in curriculum development and ensuring our teaching methods align with modern educational standards.</p>
+                                <p><i class="fas fa-envelope me-2"></i> headteacher@nicejuniorschool.ug</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4" data-aos="flip-left" data-aos-delay="200">
+                    <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front bg-primary text-white d-flex flex-column justify-content-center align-items-center">
+                                <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" class="rounded-circle mb-3" alt="Academic Coordinator" style="width: 120px; height: 120px; object-fit: cover;">
+                                <h4>Mr. David Ssemwanga</h4>
+                                <p>Academic Coordinator</p>
+                            </div>
+                            <div class="flip-card-back d-flex flex-column justify-content-center align-items-center">
+                                <h4>Mr. David Ssemwanga</h4>
+                                <p>Academic Coordinator</p>
+                                <p>Mr. Ssemwanga oversees the academic programs and ensures that our curriculum meets both national standards and the unique needs of our students.</p>
+                                <p><i class="fas fa-envelope me-2"></i> academic@nicejuniorschool.ug</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-4">
+                <div class="col-12 text-center">
+                    <p>Our teaching staff consists of qualified, experienced educators who are passionate about nurturing young minds and creating engaging learning experiences.</p>
+                    <a href="#contact" class="btn btn-primary mt-2">Contact Our Staff</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- News Section -->
+    <section id="news" class="section-padding bg-light">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-lg-6 mx-auto text-center">
+                    <h2 class="section-title">News & Events</h2>
+                    <p>Stay updated with the latest happenings at our school</p>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-4 mb-4" data-aos="fade-up">
+                    <div class="card news-card h-100">
+                        <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="card-img-top" alt="Sports Day">
+                        <div class="card-body">
+                            <span class="badge bg-primary mb-2">Event</span>
+                            <h5 class="card-title">Annual Sports Day 2023</h5>
+                            <p class="card-text">Join us for our annual sports day on November 15th. Students will participate in various athletic competitions and fun activities.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-muted"><i class="far fa-calendar me-1"></i> November 15, 2023</small>
+                                <a href="#" class="btn btn-sm btn-primary">Read More</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card news-card h-100">
+                        <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="card-img-top" alt="Science Fair">
+                        <div class="card-body">
+                            <span class="badge bg-primary mb-2">Achievement</span>
+                            <h5 class="card-title">Science Fair Winners</h5>
+                            <p class="card-text">Our students won three awards at the regional science fair. Congratulations to all participants for their innovative projects!</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-muted"><i class="far fa-calendar me-1"></i> October 28, 2023</small>
+                                <a href="#" class="btn btn-sm btn-primary">Read More</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card news-card h-100">
+                        <img src="https://images.unsplash.com/photo-1541336032412-2048a678540d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="card-img-top" alt="Parent-Teacher Meeting">
+                        <div class="card-body">
+                            <span class="badge bg-primary mb-2">Announcement</span>
+                            <h5 class="card-title">Parent-Teacher Meetings</h5>
+                            <p class="card-text">The next round of parent-teacher meetings will be held from November 20-24. Please schedule your appointment with the class teacher.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-muted"><i class="far fa-calendar me-1"></i> November 10, 2023</small>
+                                <a href="#" class="btn btn-sm btn-primary">Read More</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-4">
+                <div class="col-12 text-center">
+                    <a href="#" class="btn btn-primary">View All News</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact Section -->
+    <section id="contact" class="section-padding">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-lg-6 mx-auto text-center">
+                    <h2 class="section-title">Contact Us</h2>
+                    <p>Get in touch with us for any inquiries</p>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-8 mb-4" data-aos="fade-right">
+                    <div class="card">
+                        <div class="card-body p-4">
+                            <h3 class="card-title mb-4">Send us a Message</h3>
+                            <form id="contactForm">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="name" class="form-label">Your Name</label>
+                                        <input type="text" class="form-control" id="name" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="email" class="form-label">Email Address</label>
+                                        <input type="email" class="form-control" id="email" required>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="subject" class="form-label">Subject</label>
+                                    <input type="text" class="form-control" id="subject" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="message" class="form-label">Message</label>
+                                    <textarea class="form-control" id="message" rows="5" required></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Send Message</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 mb-4" data-aos="fade-left">
+                    <div class="card">
+                        <div class="card-body p-4">
+                            <h3 class="card-title mb-4">Contact Information</h3>
+                            <div class="d-flex mb-4">
+                                <i class="fas fa-map-marker-alt text-primary me-3 mt-1"></i>
+                                <div>
+                                    <h5>Address</h5>
+                                    <p>Busiika - Kibanda<br>Uganda</p>
+                                </div>
+                            </div>
+                            <div class="d-flex mb-4">
+                                <i class="fas fa-phone text-primary me-3 mt-1"></i>
+                                <div>
+                                    <h5>Phone Numbers</h5>
+                                    <p>
+                                        <a href="tel:0774358857">0774358857</a><br>
+                                        <a href="tel:0752578565">0752578565</a><br>
+                                        <a href="tel:0782199475">0782199475</a>
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="d-flex mb-4">
+                                <i class="fas fa-envelope text-primary me-3 mt-1"></i>
+                                <div>
+                                    <h5>Email</h5>
+                                    <p><a href="mailto:info@nicejuniorschool.ug">info@nicejuniorschool.ug</a></p>
+                                </div>
+                            </div>
+                            <div class="d-flex">
+                                <i class="fas fa-clock text-primary me-3 mt-1"></i>
+                                <div>
+                                    <h5>School Hours</h5>
+                                    <p>Monday - Friday: 7:30 AM - 5:00 PM<br>Saturday: 8:00 AM - 1:00 PM</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-4">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-body p-0">
+                            <div class="embed-responsive embed-responsive-21by9">
+                                <iframe 
+                                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d63876.58847526913!2d32.610461549999995!3d0.34752539999999997!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x177dbc0e6fb7b3ef%3A0xb293d470e2a2c8b2!2sBusiika!5e0!3m2!1sen!2sug!4v1699372372460!5m2!1sen!2sug" 
+                                    width="100%" 
+                                    height="400" 
+                                    style="border:0;" 
+                                    allowfullscreen="" 
+                                    loading="lazy" 
+                                    referrerpolicy="no-referrer-when-downgrade">
+                                </iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <h3>NICE JUNIOR SCHOOL</h3>
+                    <p class="mt-3">"The Future Begins Here"</p>
+                    <p>Busiika - Kibanda</p>
+                    <div class="mt-3">
+                        <a href="#" class="me-3"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="me-3"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="me-3"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#admissions">Admissions</a></li>
+                        <li><a href="#programs">Programs</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5>Contact Info</h5>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-map-marker-alt me-2"></i> Busiika - Kibanda</li>
+                        <li><i class="fas fa-phone me-2"></i> 0774358857</li>
+                        <li><i class="fas fa-phone me-2"></i> 0752578565</li>
+                        <li><i class="fas fa-phone me-2"></i> 0782199475</li>
+                        <li><i class="fas fa-envelope me-2"></i> info@nicejuniorschool.ug</li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5>School Hours</h5>
+                    <ul class="list-unstyled">
+                        <li>Monday - Friday: 7:30 AM - 5:00 PM</li>
+                        <li>Saturday: 8:00 AM - 1:00 PM</li>
+                        <li>Sunday: Closed</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="mt-4">
+            <div class="row">
+                <div class="col-md-6">
+                    <p>&copy; 2023 NICE JUNIOR SCHOOL. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p>Designed with <i class="fas fa-heart text-danger"></i> for education</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/256774358857" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <!-- Custom JS -->
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+        
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Update active nav link on scroll
+        window.addEventListener('scroll', function() {
+            let current = '';
+            const sections = document.querySelectorAll('section');
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if(scrollY >= (sectionTop - 100)) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if(link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+        
+        // Contact form submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            Swal.fire({
+                title: 'Message Sent!',
+                text: 'Thank you for your message. We will get back to you soon.',
+                icon: 'success',
+                confirmButtonText: 'OK',
+                confirmButtonColor: '#d6302e'
+            });
+            
+            // Reset form
+            this.reset();
+        });
+        
+        // Mobile parallax fallback
+        if (window.innerWidth < 768) {
+            const parallaxSections = document.querySelectorAll('.parallax-section');
+            parallaxSections.forEach(section => {
+                section.style.backgroundAttachment = 'scroll';
+            });
+        }
+    </script>
+</body>
+</html>
